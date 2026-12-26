@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Classes | Women Power Fitness</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#C2005E}a:hover{color:#2A1245}
+button,input,select{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #C2005E;outline-offset:3px}
+</style>
+
+</head>
+<body>
+<div id="page"></div>
+<template>
+<div style="font-family:Archivo,system-ui,sans-serif;color:#2A1245;background:#fff;font-size:17px;line-height:1.55">
+<header style="background:#fff;border-bottom:1px solid #E3DAEB">
+<div style="width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box;min-height:80px;padding-top:10px;padding-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px">
+<a href="index.html" style="display:inline-flex;align-items:center;gap:8px;margin-right:auto;color:#2A1245;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:-0.01em"><img src="images/logo.png" alt="" style="width:52px;height:52px">Women Power Fitness</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(14px,2.6vw,34px)">
+<a href="classes.html" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#C2005E;text-decoration:none">Classes</a>
+<a href="training.html" style="display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;color:#2A1245;text-decoration:none">Training</a>
+<a href="pricing.html" style="display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;color:#2A1245;text-decoration:none">Pricing</a>
+<a href="join.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;background:#C2005E;color:#fff;border:1.5px solid #C2005E;border-radius:8px;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;min-height:46px;padding:0 22px;font-size:16px">Join</a>
+</nav></div></header>
+<main>
+
+<section style="width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box;padding-top:72px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 64px"><h1 style="font-stretch:112%;font-weight:700;letter-spacing:-0.025em;text-wrap:balance;margin:0;font-size:clamp(40px,5.4vw,72px);line-height:1.03;">Class timetable</h1><p style="margin:0;font-size:18px;color:#625671;flex:0 1 380px">Sample times for this design. Call the gym for the current timetable.</p></section>
+<section style="width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box;padding-bottom:112px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px;background:#F7F3FA;border-radius:12px">
+<div role="group" aria-label="Day" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ days }}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:600;border:1.5px solid {{ c.bd }};border-radius:8px;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<div style="display:flex;align-items:center;gap:10px"><label for="kind" style="font-weight:600;font-size:16px">Class</label><select id="kind" value="{{ kind }}" onChange="{{ setKind }}" style="min-height:46px;padding:0 12px;font-size:16px;color:#2A1245;background:#fff;border:1.5px solid #A892BD;border-radius:8px"><option value="All classes">All classes</option><option value="Aerobics">Aerobics</option><option value="Zumba">Zumba</option><option value="Yoga">Yoga</option><option value="Weight lifting">Weight lifting</option><option value="Pilates">Pilates</option></select></div>
+</div>
+<div style="margin-top:44px"><h2 style="font-stretch:112%;font-weight:700;letter-spacing:-0.025em;text-wrap:balance;margin:0;font-size:clamp(30px,3.4vw,44px);line-height:1.1;">{{ dayName }}</h2></div>
+<div aria-live="polite" style="margin-top:20px;min-height:520px;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:16px;border:1px solid #E3DAEB;border-radius:12px">
+<img src="{{ r.img }}" alt="" style="width:120px;height:88px;object-fit:cover;object-position:{{ r.pos }};border-radius:8px;flex:none">
+<div style="flex:0 0 104px"><div style="font-size:19px;font-weight:700">{{ r.time }}</div><div style="font-size:15px;color:#625671">{{ r.mins }} minutes</div></div>
+<div style="flex:1 1 240px;min-width:0"><h3 style="font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-0.01em;margin:0;">{{ r.name }}</h3><p style="margin:4px 0 0;color:#625671;font-size:16px">{{ r.about }}</p></div>
+<a href="join.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;background:#fff;color:#2A1245;border:1.5px solid #A892BD;border-radius:8px;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;min-height:46px;font-size:16px">Join to book</a></div></sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:32px;background:#F7F3FA;border-radius:12px;font-size:18px">No {{ kind }} on {{ dayName }}. Choose another day, or show all classes.</p></sc-if>
+</div></section>
+</main>
+<footer style="background:#2A1245;color:#fff"><div style="width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box;padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px;font-size:16px;line-height:1.7">
+<div><div style="display:flex;align-items:center;gap:12px"><img src="images/logo.png" alt="" style="width:56px;height:56px"><span style="font-size:19px;font-weight:700;line-height:1.2">Women Power Fitness</span></div><p style="margin:16px 0 0;color:#D8CBE6">By Aeysha Koma. Ladies only.</p><p style="margin:10px 0 0;color:#D8CBE6">Design preview. The form and sign-in are not connected yet.</p></div>
+<div><p style="margin:0;font-weight:700">Visit</p><p style="margin:6px 0 0;color:#D8CBE6">1/1 Chandi Charan Bose Street, Level 2<br>Above the Otobi showroom, Wari, Dhaka</p></div>
+<div><p style="margin:0;font-weight:700">Call</p><a href="tel:+8801811367290" style="display:flex;align-items:center;min-height:32px;color:#D8CBE6;text-decoration:none">01811-367290</a><a href="tel:+8801761127777" style="display:flex;align-items:center;min-height:32px;color:#D8CBE6;text-decoration:none">01761-127777</a><a href="tel:+8801996362431" style="display:flex;align-items:center;min-height:32px;color:#D8CBE6;text-decoration:none">01996-362431</a></div>
+</div></footer>
+</div>
+</template>
+<script type="text/plain" data-logic>
+class Component extends DCLogic {
+state = { day: 0, kind: 'All classes' };
+renderVals() {
+const DAYS = ['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+const SHORT = ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+const S = [
+[['7:00 am','Yoga',60],['10:00 am','Aerobics',45],['4:00 pm','Weight lifting',60],['6:00 pm','Zumba',45]],
+[['7:00 am','Aerobics',45],['11:00 am','Pilates',50],['5:00 pm','Zumba',45],['6:30 pm','Weight lifting',60]],
+[['7:00 am','Yoga',60],['10:00 am','Weight lifting',60],['4:00 pm','Pilates',50],['6:00 pm','Aerobics',45]],
+[['7:00 am','Zumba',45],['11:00 am','Pilates',50],['5:00 pm','Yoga',60],['6:30 pm','Weight lifting',60]],
+[['7:00 am','Yoga',60],['10:00 am','Zumba',45],['4:00 pm','Weight lifting',60],['6:00 pm','Aerobics',45]],
+[['7:00 am','Aerobics',45],['11:00 am','Pilates',50],['5:00 pm','Weight lifting',60],['6:30 pm','Zumba',45]],
+[['10:00 am','Yoga',60],['4:00 pm','Zumba',45],['5:00 pm','Pilates',50]]
+];
+const INFO = { 'Yoga': ['images/sign.jpg', '35% 40%', 'Stretching and breathing for flexibility and balance.'], 'Aerobics': ['images/class.jpg', '20% 75%', 'Fast floor work to music.'], 'Zumba': ['images/class.jpg', '60% 75%', 'A dance workout. No experience needed.'], 'Weight lifting': ['images/lift.jpg', '50% 15%', 'Free weights and machines.'], 'Pilates': ['images/pilates.jpg', '50% 60%', 'Core strength and posture on the reformer.'] };
+const { day, kind } = this.state;
+const rows = S[day].filter(s => kind === 'All classes' || s[1] === kind).map(s => ({ time: s[0], name: s[1], mins: s[2], img: INFO[s[1]][0], pos: INFO[s[1]][1], about: INFO[s[1]][2] }));
+return { rows, empty: rows.length === 0, kind, dayName: DAYS[day], setKind: e => this.setState({ kind: e.target.value }),
+days: SHORT.map((label, i) => ({ label, on: i === day, bg: i === day ? '#2A1245' : '#fff', fg: i === day ? '#fff' : '#2A1245', bd: i === day ? '#2A1245' : '#CDBDDB', pick: () => this.setState({ day: i }) })) };
+}
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>
