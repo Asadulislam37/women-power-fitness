@@ -23,10 +23,10 @@
         mount(new DOMParser().parseFromString(html, 'text/html'), host, { start: node.getAttribute('start') }));
       return;
     }
-    const el = document.importNode(node, false); let value;
+    const el = document.createElementNS(node.namespaceURI, node.localName); let value;
     for (const { name, value: raw } of [...node.attributes]) {
       const v = fill(raw, scope);
-      if (/^on/.test(name)) { el.removeAttribute(name); el.addEventListener(name === 'onchange' ? 'input' : name.slice(2), v); }
+      if (/^on/.test(name)) { el.addEventListener(name === 'onchange' ? 'input' : name.slice(2), v); }
       else { el.setAttribute(name, v); if (name === 'value') value = v; }
     }
     kids(scope, el);
@@ -41,9 +41,11 @@
     c.redraw = () => {
       const active = document.activeElement, at = host.contains(active) ? [...host.querySelectorAll(FOCUS)].indexOf(active) : -1;
       const caret = at >= 0 && active.matches('input') ? active.selectionStart : null;
+      const spots = [...host.querySelectorAll('[data-scroll]')].map(e => [e.dataset.scroll, e.scrollTop]);
       const next = document.createDocumentFragment(), values = c.renderVals();
       nodes.forEach(n => draw(n, values, next));
       host.replaceChildren(next);
+      spots.forEach(([k, y]) => { const e = host.querySelector(`[data-scroll="${k}"]`); if (e) e.scrollTop = y; });
       if (at >= 0) {
         const again = host.querySelectorAll(FOCUS)[at];
         if (again && again.localName === active.localName) { again.focus({ preventScroll: true }); if (caret !== null) again.setSelectionRange(caret, caret); }
@@ -51,5 +53,5 @@
     };
     c.redraw();
   }
-  mount(document, document.getElementById('page'), {});
+  mount(document, document.getElementById('page'), { start: location.hash.slice(1) || undefined });
 })();

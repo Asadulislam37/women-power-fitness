@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff dashboard | Women Power Fitness</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{--ink:#2A1245;--mute:#625671;--line:#E3DAEB;--tint:#F7F3FA;--blush:#FBE9F2;--mag:#C2005E;--edge:#A892BD}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--tint)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:32px;line-height:1.1;font-stretch:112%;letter-spacing:-.025em}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:15px}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--ink);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.2;color:#fff;text-decoration:none}.brand img{width:48px;height:48px}
+.side nav{display:grid;gap:4px}
+.side nav button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border:0;border-radius:8px;background:none;color:#D8CBE6;font-weight:600;text-align:left}
+.side nav button[aria-current=page]{background:#fff;color:var(--ink)}
+.side nav button:focus-visible,.foot :focus-visible{outline-color:#fff}
+.num{min-width:24px;padding:0 7px;border-radius:12px;background:var(--mag);color:#fff;font-size:14px;line-height:24px;text-align:center}
+.foot{margin-top:auto;font-size:15px;color:#D8CBE6;display:grid;gap:2px}
+.foot a,.foot button{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#fff;background:none;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+main{padding:32px clamp(16px,3vw,44px) 64px;max-width:1240px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:8px;border:1.5px solid var(--mag);background:var(--mag);color:#fff;font-weight:600;white-space:nowrap;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--edge)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+.btn:disabled{background:var(--tint);border-color:var(--line);color:var(--mute);cursor:default}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.panel>h2+*{margin-top:12px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+.sum div{padding:18px 22px}.sum div+div{border-left:1px solid var(--line)}
+.sum dt{color:var(--mute);font-size:15px}.sum dd{margin:2px 0 0;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.sum small{font-size:16px;font-weight:600;letter-spacing:0}
+dl{margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.stack{display:grid;gap:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+li:first-child>.row,.row:first-child{border-top:0}
+.row .grow{flex:1;min-width:0}
+.ico{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F1EAF7}
+.ico.in{background:#E7F4EC;color:#1D6B3C}.ico.pay,.ico.cash{background:var(--blush);color:var(--mag)}.ico.warn{background:#FCE8E6;color:#9B1C13}
+.warn{color:#9B1C13;font-weight:600}
+.link{padding:0;border:0;background:none;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px;min-height:28px}
+.new{color:var(--mag);font-weight:700;font-size:14px}
+.tag{display:inline-block;padding:3px 10px;border-radius:7px;font-size:14px;font-weight:600;white-space:nowrap}
+.tag.ok{background:#E7F4EC;color:#1D6B3C}.tag.soon{background:#FFF1D6;color:#7A4B00}.tag.over{background:#FCE8E6;color:#9B1C13}
+input,select,textarea{width:100%;min-height:48px;padding:0 14px;background:#fff;border:1.5px solid var(--edge);border-radius:8px}
+textarea{padding:12px 14px;min-height:110px;resize:vertical;display:block}
+label{display:block;font-weight:600}label>input,label>select,label>textarea{margin-top:6px;font-weight:400}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--edge);background:#fff;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:12px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:15px;color:var(--mute);font-weight:500;padding:0 12px 10px 0}
+td{padding:12px 12px 12px 0;border-top:1px solid var(--line)}td:last-child,th:last-child{padding-right:0;text-align:right}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:52px;padding:6px 0;background:none;border:0;border-top:1px solid var(--line);text-align:left;font-weight:600}
+.sw i{flex:none;width:50px;height:30px;padding:3px;border-radius:15px;background:#8A7C9A;display:flex}.sw i::after{content:"";width:24px;height:24px;border-radius:50%;background:#fff}
+.sw[aria-checked=true] i{background:var(--mag);justify-content:flex-end}
+form{display:grid;gap:16px}
+dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px;border:0;border-radius:16px;color:var(--ink)}
+dialog::backdrop{background:rgba(42,18,69,.55)}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}.dhead h2{font-size:26px;font-stretch:112%}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.kv span:last-child{flex:none;font-weight:600;text-align:right}
+#say{position:fixed;right:20px;bottom:20px;z-index:5;max-width:min(360px,calc(100vw - 40px))}
+#say p{padding:14px 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;box-shadow:0 10px 28px rgba(42,18,69,.32)}
+@media(max-width:900px){.cols,.wide{grid-template-columns:minmax(0,1fr)}.shell{display:block}
+.side{position:static;height:auto;padding:12px 16px;gap:10px}.side nav{grid-template-columns:repeat(4,auto);overflow-x:auto}.side nav button{padding:0 12px;gap:6px;justify-content:center}
+.foot{margin:0;display:flex;flex-wrap:wrap}.foot p{display:none}.foot a,.foot button{padding:0 12px 0 0}
+.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(3){border-left:0}.sum div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:640px){main{padding-top:24px}.tools{grid-template-columns:minmax(0,1fr)}.sum div{padding:14px 16px}.sum dd{font-size:24px}.panel{padding:18px 16px}.side nav{grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.side nav button{font-size:15px;padding:0;position:relative}.side .num{position:absolute;top:-9px;right:0;min-width:20px;padding:0 5px;font-size:12px;line-height:20px}.side{gap:14px}
+table,tbody,tr,td{display:block}thead{display:none}tr{padding:14px 0;border-top:1px solid var(--line)}tr:first-child{border-top:0;padding-top:0}td{border:0;padding:3px 0}td:last-child{text-align:left;padding-top:10px}.wrap{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="side"><a class="brand" href="index.html"><img src="logo.png" alt="">Women Power Fitness</a><nav aria-label="Dashboard" id="nav"></nav>
+<div class="foot"><p style="padding:0 14px 8px">Design preview with sample members</p><a href="app.html#home" target="_blank" rel="noopener">Open Nusrat’s app</a><button type="button" data-act="reset">Reset sample data</button></div></div>
+<main id="main"></main>
+</div>
+<dialog id="box" aria-labelledby="boxh"></dialog>
+<div id="say" role="status"></div>
+<script src="gym.js"></script>
+<script>
+(() => {
+const G = Gym, $ = id => document.getElementById(id), box = $('box');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const v = { tab: location.hash.slice(1), q: '', filter: 'all', find: '', open: null };
+const TABS = { today: 'Today', members: 'Members', payments: 'Payments', notices: 'Notices' };
+if (!TABS[v.tab]) v.tab = 'today';
+const PATH = { in: 'M4 12h11M11 7l5 5-5 5M20 4v16', out: 'M20 12H9M13 7l-5 5 5 5M4 4v16', pay: 'M3 6h18v12H3zM3 10h18M7 15h3', cash: 'M3 6h18v12H3zM3 10h18M7 15h3', class: 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', cancel: 'M4 5h16v15H4zM4 10h16M9 13l6 5M15 13l-6 5', new: 'M12 5v14M5 12h14', notice: 'M4 10v4h4l8 5V5l-8 5zM19 9v6' };
+const VERB = { in: 'entered', out: 'left', pay: 'paid', cash: 'wants to pay in cash', class: 'booked a class', cancel: 'cancelled a class', new: 'joined' };
+const act = (a, id, label, cls = 'btn sm', extra = '') => `<button type="button" id="${a}-${id}" class="${cls}" data-act="${a}" data-id="${id}" ${extra}>${label}</button>`;
+const nm = m => act('open', m.id, esc(m.name), 'link');
+const tag = m => `<span class="tag ${G.status(m)}">${G.endText(m)}</span>`;
+const list = () => [...G.data.members].sort((a, b) => a.name.localeCompare(b.name));
+const owing = () => G.data.members.filter(m => G.status(m) !== 'ok').sort((a, b) => a.end - b.end);
+const door = m => m.inAt ? act('leave', m.id, 'Check out', 'btn alt sm', `aria-label="Check out ${esc(m.name)}"`) : act('enter', m.id, 'Check in', 'btn sm', `aria-label="Check in ${esc(m.name)}"`);
+const nudge = m => m.reminded && G.today(m.reminded) ? `<button type="button" id="remind-${m.id}" class="btn alt sm" disabled>Reminded ${G.time(m.reminded)}</button>` : act('remind', m.id, 'Send reminder', 'btn alt sm', `aria-label="Send ${esc(m.name)} a payment reminder"`);
+const price = m => G.PACKS[m.pack].price;
+const sum = a => a.reduce((n, p) => n + p.amount, 0);
+
+const page = {
+today() {
+  const D = G.data, ins = D.members.filter(m => m.inAt).sort((a, b) => b.inAt - a.inAt), paid = D.pays.filter(p => G.today(p.t)), o = owing();
+  const visits = D.visits.filter(x => G.today(x.in)).length + ins.length;
+  const ev = G.events().slice(0, 12);
+  return `<div class="top"><div><h1>Today</h1><p class="mute">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div>${act('add', 0, 'Add member', 'btn')}</div>
+<dl class="panel sum"><div><dt>In the gym now</dt><dd>${ins.length}</dd></div><div><dt>Visits today</dt><dd>${visits}</dd></div><div><dt>Received today</dt><dd>${sum(paid).toLocaleString('en-US')} <small>taka</small></dd></div><div><dt>Payments due</dt><dd>${o.length}</dd></div></dl>
+<div class="cols"><section class="panel"><div class="top" style="margin:0"><h2>Notifications</h2>${ev.some(e => e.t > D.deskSeen) ? act('seen', 0, 'Mark all as read', 'btn alt sm') : ''}</div><ul>${ev.map(e => { const m = e.m && G.member(e.m); return `<li><div class="row"><span class="ico ${e.warn ? 'warn' : e.kind}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${PATH[e.kind]}"/></svg></span><div class="grow">${m ? act('open', m.id, esc(m.name), 'link').replace(`id="open-${m.id}"`, `id="ev-${e.id}"`) + ' ' + VERB[e.kind] : '<strong>Notice sent</strong>'}${e.text ? `<p class="small ${e.warn ? 'warn' : 'mute'}">${esc(e.text)}</p>` : ''}</div><div style="text-align:right" class="small mute">${G.when(e.t)}${e.t > D.deskSeen ? '<br><span class="new">New</span>' : ''}</div></div></li>`; }).join('')}</ul></section>
+<div class="stack"><section class="panel"><h2>Check a member in or out</h2><label class="small">Name or member number<input id="find" data-in="find" type="search" autocomplete="off" value="${esc(v.find)}"></label><ul>${v.find.trim() ? (match(v.find).slice(0, 5).map(m => `<li><div class="row wrap"><div class="grow">${nm(m)}<p class="small mute">WP-${m.id}. ${G.endText(m)}</p></div>${door(m)}</div></li>`).join('') || `<li style="padding-top:12px" class="mute">No member matches “${esc(v.find)}”.</li>`) : ''}</ul></section>
+<section class="panel"><h2>In the gym now</h2><ul>${ins.map(m => `<li><div class="row"><div class="grow">${nm(m)}<p class="small ${G.status(m) === 'over' ? 'warn' : 'mute'}">${G.status(m) === 'over' ? G.endText(m) : 'Since ' + G.time(m.inAt) + ', ' + G.stay(Date.now() - m.inAt)}</p></div>${door(m)}</div></li>`).join('') || '<li class="mute">Nobody is checked in.</li>'}</ul></section></div></div>`;
+},
+members() {
+  const F = { all: 'All', in: 'In the gym', soon: 'Ending soon', over: 'Ended' };
+  const rows = match(v.q).filter(m => v.filter === 'all' || (v.filter === 'in' ? m.inAt : G.status(m) === v.filter));
+  return `<div class="top"><h1>Members</h1>${act('add', 0, 'Add member', 'btn')}</div>
+<div class="tools"><input id="q" data-in="q" type="search" aria-label="Search by name or member number" placeholder="Search name or number" autocomplete="off" value="${esc(v.q)}"><div class="filters" role="group" aria-label="Show">${Object.entries(F).map(([k, l]) => `<button type="button" class="chip" id="f-${k}" data-act="filter" data-id="${k}" aria-pressed="${v.filter === k}">${l}</button>`).join('')}</div></div>
+<section class="panel">${rows.length ? `<table><thead><tr><th>Member</th><th>Package</th><th>Payment</th><th>Now</th><th>Door</th></tr></thead><tbody>${rows.map(m => `<tr><td>${nm(m)}<div class="small mute">WP-${m.id}</div></td><td>${G.PACKS[m.pack].name}</td><td>${tag(m)}</td><td>${m.inAt ? 'In since ' + G.time(m.inAt) : '<span class="mute">Not in</span>'}</td><td>${door(m)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No members match. Clear the search or choose All.</p>'}</section>`;
+},
+payments() {
+  const o = owing(), left = o.filter(m => !(m.reminded && G.today(m.reminded))), A = { before7: '7 days before it ends', before3: '3 days before it ends', onday: 'On the day it ends', after3: '3 days after it ended' };
+  return `<div class="top"><h1>Payments</h1>${act('remindall', 0, left.length ? 'Remind all ' + left.length : 'Everyone reminded', 'btn', left.length ? '' : 'disabled')}</div>
+<div class="cols wide" style="margin-top:0"><section class="panel"><h2>Due now</h2><ul>${o.map(m => `<li><div class="row wrap"><div class="grow" style="min-width:190px">${nm(m)}<p class="small mute" style="margin:2px 0 6px">${G.PACKS[m.pack].name}, ${G.taka(price(m))}</p>${tag(m)}${m.cash ? '<p class="small new">Wants to pay in cash at the desk</p>' : ''}</div><div class="acts">${nudge(m)}${act('pay', m.id, 'Take payment', 'btn sm', `aria-label="Take payment from ${esc(m.name)}"`)}</div></div></li>`).join('') || '<li class="mute">Nobody owes anything.</li>'}</ul></section>
+<div class="stack"><section class="panel"><h2>Automatic reminders</h2><div>${Object.entries(A).map(([k, l]) => `<button type="button" class="sw" id="auto-${k}" role="switch" aria-checked="${G.data.auto[k]}" data-act="auto" data-id="${k}">${l}<i aria-hidden="true"></i></button>`).join('')}</div></section>
+<section class="panel"><h2>Received</h2><ul>${G.pays().slice(0, 8).map(p => `<li><div class="row"><div class="grow"><strong>${esc(G.member(p.m).name)}</strong><p class="small mute">${G.when(p.t)}, ${p.how}, <span style="white-space:nowrap">receipt WP-${p.id}</span></p></div><strong>${G.taka(p.amount)}</strong></div></li>`).join('')}</ul></section></div></div>`;
+},
+notices() {
+  const sent = G.events().filter(e => e.kind === 'notice');
+  return `<div class="top"><h1>Notices</h1></div><div class="cols" style="margin-top:0"><section class="panel"><h2>Send a notice</h2><form data-form="notice" novalidate>
+<label>Send to<select name="to" id="nto"><option value="all">All members</option><option value="in">Members in the gym now</option><option value="due">Members with a payment due</option></select></label>
+<label>Title<input name="title" id="ntitle" maxlength="60" placeholder="Closed on Friday"></label><label>Message<textarea name="body" id="nbody" maxlength="300"></textarea></label><p class="warn" id="nerr" role="alert" hidden>Add a title and a message.</p><button class="btn">Send notice</button></form></section>
+<section class="panel"><h2>Sent today</h2><ul>${sent.map(e => `<li><div class="row"><div class="grow">${esc(e.text)}</div><span class="small mute">${G.when(e.t)}</span></div></li>`).join('') || '<li class="mute">Notices you send appear here.</li>'}</ul></section></div>`;
+}};
+const match = q => { q = q.trim().toLowerCase(); return list().filter(m => !q || m.name.toLowerCase().includes(q) || ('wp-' + m.id).includes(q)); };
+
+function draw() {
+  const a = document.activeElement, id = a && a.id, at = a && a.matches && a.matches('input,textarea') ? a.selectionStart : null;
+  const keep = {}; if (v.tab === 'notices') ['nto', 'ntitle', 'nbody'].forEach(k => { if ($(k)) keep[k] = $(k).value; });
+  const fresh = G.events().filter(e => e.t > G.data.deskSeen).length, due = owing().length;
+  $('nav').innerHTML = Object.entries(TABS).map(([k, l]) => { const n = k === 'today' ? fresh : k === 'payments' ? due : 0; return `<button type="button" id="t-${k}" data-act="tab" data-id="${k}" ${v.tab === k ? 'aria-current="page"' : ''}>${l}${n ? ` <span class="num">${n}</span>` : ''}</button>`; }).join('');
+  $('main').innerHTML = page[v.tab]();
+  Object.entries(keep).forEach(([k, x]) => { if ($(k)) $(k).value = x; });
+  if (v.open) detail(v.open);
+  if (id && $(id) && document.activeElement !== $(id)) { $(id).focus({ preventScroll: true }); if (at !== null) $(id).setSelectionRange(at, at); }
+}
+const head = t => `<div class="dhead"><h2 id="boxh">${t}</h2><button type="button" class="btn alt sm" id="shut" data-act="shut">Close</button></div>`;
+const show = () => { if (!box.open) box.showModal(); };
+function detail(id) {
+  const m = G.member(id); if (!m) return; v.open = id;
+  const vis = G.visitsFor(id).slice(0, 5), pays = G.pays().filter(p => p.m === id).slice(0, 4);
+  box.innerHTML = head(esc(m.name)) + `<div class="kv" style="border:0"><span>Member number</span><span>WP-${id}</span></div><div class="kv"><span>Package</span><span>${G.PACKS[m.pack].name}</span></div><div class="kv"><span>Payment</span><span>${tag(m)}</span></div><div class="kv"><span>Now</span><span>${m.inAt ? 'In since ' + G.time(m.inAt) : 'Not in the gym'}</span></div>
+<div class="acts" style="margin:14px 0 24px">${door(m).replace(/id="/, 'id="d')}${act('pay', id, 'Take payment', 'btn alt sm').replace('id="', 'id="d')}${G.status(m) !== 'ok' ? nudge(m).replace('id="', 'id="d') : ''}</div>
+<h2>Entry and exit</h2><div style="margin:8px 0 22px">${vis.map(x => `<div class="kv"><span>${G.today(x.in) ? 'Today' : G.date(x.in)}, ${G.time(x.in)} to ${G.time(x.out)}</span><span>${G.stay(x.out - x.in)}</span></div>`).join('') || '<p class="mute">No finished visits yet.</p>'}</div>
+<h2>Payments</h2><div style="margin-top:8px">${pays.map(p => `<div class="kv"><span>${G.when(p.t)}, ${p.how}</span><span>${G.taka(p.amount)}</span></div>`).join('') || '<p class="mute">No payments recorded yet.</p>'}</div>`;
+  show();
+}
+const packs = on => Object.entries(G.PACKS).map(([k, p]) => `<option value="${k}" ${k === on ? 'selected' : ''}>${p.name}, ${G.taka(p.price)}</option>`).join('');
+const how = '<label>Paid by<select name="how"><option>Cash</option><option>bKash</option><option>Nagad</option></select></label>';
+function payForm(id) { const m = G.member(id); v.open = null; box.innerHTML = head('Take payment') + `<form data-form="pay" data-id="${id}"><p>${esc(m.name)}. ${G.endText(m)}.</p><label>Package<select name="pack">${packs(m.pack)}</select></label>${how}<button class="btn">Record payment</button></form>`; show(); }
+function addForm() { v.open = null; box.innerHTML = head('Add member') + `<form data-form="add" novalidate><label>Full name<input name="name" id="aname" maxlength="60" autocomplete="off"></label><p class="warn" id="aerr" role="alert" hidden>Enter the member’s name.</p><label>Package<select name="pack">${packs('1')}</select></label>${how}<button class="btn">Add member and record payment</button></form>`; show(); $('aname').focus(); }
+let wait; const say = t => { $('say').innerHTML = `<p>${esc(t)}</p>`; clearTimeout(wait); wait = setTimeout(() => $('say').innerHTML = '', 4500); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = +b.dataset.id, m = G.member(id);
+  ({
+    tab() { v.tab = b.dataset.id; history.replaceState(null, '', '#' + v.tab); draw(); scrollTo(0, 0); },
+    filter() { v.filter = b.dataset.id; draw(); },
+    open() { detail(id); }, shut() { box.close(); }, add: addForm, pay() { payForm(id); },
+    enter() { G.enter(id); say(G.status(m) === 'over' ? m.name + ' is in, but the package has ended' : m.name + ' is checked in'); },
+    leave() { G.leave(id); say(m.name + ' is checked out'); },
+    remind() { G.remind([id]); say('Reminder sent to ' + m.name); },
+    remindall() { const ids = owing().filter(x => !(x.reminded && G.today(x.reminded))).map(x => x.id); G.remind(ids); say('Reminder sent to ' + G.plural(ids.length, 'member')); },
+    auto() { G.setAuto(b.dataset.id); }, seen() { G.seen(); },
+    reset() { G.reset(); say('Sample data is back to the start'); }
+  })[b.dataset.act]();
+});
+document.addEventListener('input', e => { const k = e.target.dataset.in; if (k) { v[k] = e.target.value; draw(); } });
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, d = Object.fromEntries(new FormData(f)), kind = f.dataset.form;
+  if (kind === 'pay') { const id = +f.dataset.id; box.close(); const r = G.pay(id, d.pack, d.how); say(G.taka(r.amount) + ' recorded. Receipt sent to ' + G.member(id).name); }
+  if (kind === 'add') { const n = d.name.trim(); if (!n) { $('aerr').hidden = false; $('aname').focus(); return; } box.close(); G.add(n, d.pack, d.how); say(n + ' is now a member'); }
+  if (kind === 'notice') {
+    const t = d.title.trim(), body = d.body.trim(); if (!t || !body) { $('nerr').hidden = false; $(t ? 'nbody' : 'ntitle').focus(); return; }
+    const to = (d.to === 'in' ? G.data.members.filter(m => m.inAt) : d.to === 'due' ? owing() : G.data.members).map(m => m.id);
+    if (!to.length) { say('Nobody is in that group right now'); return; }
+    f.reset(); G.notice(to, t, body); say('Notice sent to ' + G.plural(to.length, 'member'));
+  }
+});
+box.addEventListener('close', () => { v.open = null; });
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+let last = G.events()[0].id;
+G.on(() => { draw(); const e = G.events()[0]; if (e && e.id > last) { last = e.id; if (document.hidden || !document.hasFocus()) { const m = e.m && G.member(e.m); if (m) say(m.name + ' ' + VERB[e.kind]); } } else if (e) last = e.id; });
+setInterval(() => { if (v.tab === 'today' && !box.open) draw(); }, 60000);
+draw();
+})();
+</script>
+</body>
+</html>
